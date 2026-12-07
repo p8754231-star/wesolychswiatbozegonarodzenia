@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wesołych Świąt! ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        christmas: {
+                            red: '#8B1E24',
+                            darkRed: '#5C1115',
+                            green: '#163A24',
+                            darkGreen: '#0D2416',
+                            gold: '#D4AF37',
+                            lightGold: '#F3E5AB',
+                            cream: '#FDFBF7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-christmas-darkGreen via-christmas-green to-christmas-darkRed min-h-screen text-christmas-cream font-sans relative overflow-x-hidden flex flex-col justify-between selection:bg-christmas-gold selection:text-christmas-darkGreen">
+
+    <!-- Canvas dla efektu padającego śniegu w tle -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+    <!-- Główna zawartość strony -->
+    <main class="relative z-10 container mx-auto px-4 py-8 sm:py-12 md:py-16 flex-grow flex items-center justify-center">
+        <div class="w-full max-w-2xl bg-christmas-cream/95 backdrop-blur-md text-stone-800 rounded-3xl shadow-2xl border-2 border-christmas-gold/40 overflow-hidden transition-all duration-500">
+            
+            <!-- Górny ozdobny pasek -->
+            <div class="h-3 bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green w-full"></div>
+
+            <!-- Sekcja Życzeń -->
+            <div class="p-6 sm:p-10 md:p-12 text-center">
+                <!-- Świąteczna ikona SVG -->
+                <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-christmas-red/10 text-christmas-red mb-6 ring-4 ring-christmas-gold/30 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 sm:w-11 sm:h-11 text-christmas-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L9 7h6l-3-5z"/>
+                        <path d="M12 6L7 13h10l-5-7z"/>
+                        <path d="M12 11L5 20h14l-7-9z"/>
+                        <path d="M12 20v3"/>
+                        <circle cx="12" cy="2" r="1" fill="#D4AF37" stroke="none"/>
+                    </svg>
+                </div>
+
+                <p class="uppercase tracking-widest text-xs sm:text-sm font-semibold text-christmas-gold mb-2">
+                    Magiczny Czas Bożego Narodzenia
+                </p>
+                
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-christmas-red mb-6 leading-tight">
+                    Wesołych Świąt!
+                </h1>
+
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-christmas-gold to-transparent mx-auto mb-6"></div>
+
+                <!-- Treść życzeń -->
+                <div class="space-y-4 text-base sm:text-lg text-stone-700 leading-relaxed max-w-xl mx-auto font-normal">
+                    <p>
+                        Z okazji nadchodzących Świąt Bożego Narodzenia życzę Ci chwil pełnych ciepła, spokoju i prawdziwej radości spędzonej w gronie najbliższych.
+                    </p>
+                    <p>
+                        Niech blask wigilijnej gwiazdy rozświetla każdy dzień Nowego Roku, przynosząc zdrowie, spełnienie najskrytszych marzeń oraz mnóstwo powodów do uśmiechu!
+                    </p>
+                </div>
+
+                <!-- Podpis -->
+                <div class="mt-8 pt-4 font-serif italic text-lg sm:text-xl text-christmas-green">
+                    Z serdecznymi pozdrowieniami 🎄✨
+                </div>
+            </div>
+
+            <!-- Separator -->
+            <div class="px-6 sm:px-12">
+                <div class="border-t border-stone-200 relative flex justify-center">
+                    <span class="bg-christmas-cream px-4 -mt-3 text-christmas-gold text-lg">❄</span>
+                </div>
+            </div>
+
+            <!-- Sekcja Podziękowania / Wysyłki SMS -->
+            <div class="p-6 sm:p-10 bg-stone-50/80">
+                <div class="text-center mb-6">
+                    <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800 mb-2">
+                        Chcesz podziękować za życzenia?
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone-600">
+                        Napisz kilka miłych słów poniżej i wyślij je bezpośrednio SMS-em na mój numer!
+                    </p>
+                </div>
+
+                <!-- Szybkie szablony podziękowań (opcjonalne kliknięcie) -->
+                <div class="mb-4">
+                    <p class="text-xs font-medium text-stone-500 uppercase tracking-wider mb-2 text-center sm:text-left">
+                        Szybki wybór treści (kliknij, aby wstawić):
+                    </p>
+                    <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+                        <button type="button" onclick="setTemplate('Dziękuję bardzo! Tobie również Wesołych Świąt! 🎄')" class="text-xs sm:text-sm bg-white hover:bg-christmas-gold/15 text-stone-700 border border-stone-200 hover:border-christmas-gold rounded-full px-3 py-1.5 transition-colors cursor-pointer">
+                            🎄 Tobie również Wesołych Świąt!
+                        </button>
+                        <button type="button" onclick="setTemplate('Dziękuję za pamięć! Szczęśliwego Nowego Roku! ✨')" class="text-xs sm:text-sm bg-white hover:bg-christmas-gold/15 text-stone-700 border border-stone-200 hover:border-christmas-gold rounded-full px-3 py-1.5 transition-colors cursor-pointer">
+                            ✨ Szczęśliwego Nowego Roku!
+                        </button>
+                        <button type="button" onclick="setTemplate('Ściskam świątecznie i dziękuję za życzenia! 🎁')" class="text-xs sm:text-sm bg-white hover:bg-christmas-gold/15 text-stone-700 border border-stone-200 hover:border-christmas-gold rounded-full px-3 py-1.5 transition-colors cursor-pointer">
+                            🎁 Ściskam świątecznie!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pole tekstowe wiadomości -->
+                <div class="mb-5">
+                    <label for="smsMessage" class="sr-only">Treść podziękowania</label>
+                    <textarea 
+                        id="smsMessage" 
+                        rows="3" 
+                        class="w-full rounded-2xl border border-stone-300 bg-white p-4 text-stone-800 placeholder-stone-400 focus:border-christmas-red focus:ring-2 focus:ring-christmas-red/20 focus:outline-none transition-all resize-none text-sm sm:text-base shadow-sm"
+                        placeholder="Wpisz tutaj swoje podziękowanie..."
+                    >Dziękuję bardzo! Tobie również Wesołych Świąt! 🎄</textarea>
+                </div>
+
+                <!-- Przyciski akcji -->
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <!-- Główny przycisk SMS z target="_top" dla natychmiastowego wywołania aplikacji systemowej -->
+                    <a 
+                        id="sms-link"
+                        href="sms:+48668692890?body=Dzi%C4%99kuj%C4%99%20bardzo!%20Tobie%20r%C3%B3wnie%C5%BC%20Weso%C5%82ych%20%C5%9Awi%C4%85t!%20%F0%9F%8E%84"
+                        target="_top"
+                        class="flex-1 inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-christmas-red to-christmas-darkRed hover:from-christmas-darkRed hover:to-christmas-red text-white font-medium py-3.5 px-6 rounded-2xl shadow-lg shadow-christmas-red/25 hover:shadow-christmas-red/40 transform active:scale-[0.99] transition-all text-center text-sm sm:text-base"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Wyślij podziękowanie SMS</span>
+                    </a>
+
+                    <!-- Przycisk kopiowania numeru (przydatny na komputerze) -->
+                    <button 
+                        type="button" 
+                        onclick="copyPhoneNumber()"
+                        class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-100 text-stone-700 font-medium py-3.5 px-5 rounded-2xl border border-stone-300 shadow-sm transition-all text-sm sm:text-base cursor-pointer"
+                        title="Skopiuj numer telefonu"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-christmas-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span>668 692 890</span>
+                    </button>
+                </div>
+
+                <!-- Informacja pomocnicza dla użytkowników desktopowych -->
+                <p class="text-xs text-center text-stone-500 mt-4">
+                    Przycisk „Wyślij podziękowanie SMS” otworzy aplikację wiadomości na telefonie. Na komputerze możesz skopiować numer klikając przycisk obok.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Stopka -->
+    <footer class="relative z-10 text-center py-4 text-xs text-christmas-cream/60">
+        Wesołych Świąt Bożego Narodzenia! ✨
+    </footer>
+
+    <!-- Powiadomienie Toast (zamiast alert()) -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-christmas-darkGreen text-white border border-christmas-gold/50 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-christmas-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastText">Skopiowano numer telefonu: 668 692 890</span>
+    </div>
+
+    <!-- Ukryte pole do kopiowania tekstu (kompatybilność z iframe) -->
+    <input type="text" id="hiddenCopyInput" value="+48 668 692 890" class="sr-only" aria-hidden="true" tabindex="-1">
+
+    <script>
+        // Konfiguracja międzynarodowego numeru telefonu
+        const PHONE_NUMBER = '+48668692890';
+        const messageInput = document.getElementById('smsMessage');
+        const smsLink = document.getElementById('sms-link');
+        const toast = document.getElementById('toastNotification');
+        const toastText = document.getElementById('toastText');
+        let toastTimeout;
+
+        // Wykrywanie systemu iOS (iPhone, iPad, iPod) w celu doboru poprawnego separatora URI
+        function isIOS() {
+            return /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        // Aktualizacja linku sms: przy każdej zmianie treści w polu tekstowym
+        function updateSmsLink() {
+            const text = messageInput.value.trim();
+            const encodedText = encodeURIComponent(text);
+            // iOS wymaga separatora '&' lub ';?&', natomiast Android i inne systemy używają '?'
+            const separator = isIOS() ? '&' : '?';
+            smsLink.href = `sms:${PHONE_NUMBER}${separator}body=${encodedText}`;
+        }
+
+        // Nasłuchiwanie wpisywania tekstu w czasie rzeczywistym
+        messageInput.addEventListener('input', updateSmsLink);
+
+        // Wstawianie gotowego szablonu po kliknięciu przycisku
+        function setTemplate(templateText) {
+            messageInput.value = templateText;
+            updateSmsLink();
+            messageInput.focus();
+        }
+
+        // Wyświetlanie eleganckiego powiadomienia Toast
+        function showToast(message) {
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Kopiowanie numeru telefonu do schowka (metoda bezpieczna dla iframe)
+        function copyPhoneNumber() {
+            try {
+                const hiddenInput = document.getElementById('hiddenCopyInput');
+                hiddenInput.select();
+                hiddenInput.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                showToast('Skopiowano numer: 668 692 890');
+            } catch (err) {
+                showToast('Numer telefonu: 668 692 890');
+            }
+        }
+
+        // Inicjalizacja linku przy starcie
+        updateSmsLink();
+
+        // --- Animacja padającego śniegu na Canvas ---
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes;
+
+        function initSnow() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            
+            // Liczba płatków zależna od szerokości ekranu
+            const count = Math.min(Math.floor(width / 10), 120);
+            snowflakes = [];
+
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 3 + 1,
+                    speedY: Math.random() * 1 + 0.4,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.2
+                });
+            }
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                const flake = snowflakes[i];
+                
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+
+                // Aktualizacja pozycji płatka
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
+
+                // Resetowanie płatka po wyjściu poza dolną krawędź
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener('resize', initSnow);
+        window.onload = function() {
+            initSnow();
+            animateSnow();
+        };
+    </script>
+</body>
+</html>
+```
